@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-005915-786A-InverseRelativeGainArrayInDimensionsFiveAndSix",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every such dimension $n$ and every such matrix $P$, is the matrix\n$$S=(P\\circ P^{-1})^{-1}$$\nnonsingular, symmetric positive definite, and doubly stochastic? Here $\\circ$ is the Schur–Hadamard entrywise product. Doubly stochastic means that every entry of $S$ is nonnegative and every row and column of $S$ sums to one.",
+          "title": "Inverse Relative Gain Array Conjecture in Dimensions Five and Six",
+          "value": "The conjecture asks whether in dimensions five and six the inverse relative gain array always gives a doubly stochastic map from the diagonal of a matrix obtained by conjugating a real diagonal matrix by a real symmetric positive definite matrix to its eigenvalue vector. The six-dimensional case implies the five-dimensional case by adjoining an identity block."
+        },
+        "zh": {
+          "statement": "对上述每个维数 $n$ 和每个矩阵 $P$，矩阵\n$$S=(P\\circ P^{-1})^{-1}$$\n是否为非奇异的对称正定双随机矩阵？这里 $\\circ$ 表示 Schur–Hadamard 逐项乘积。双随机是指 $S$ 的每一项均非负，且每一行与每一列的元素之和均为一。",
+          "title": "五维与六维的逆相对增益阵猜想",
+          "value": "在五维和六维，用实对称正定矩阵对实对角矩阵作相似变换时，猜想询问相应的逆相对增益阵能否总以双随机方式将所得矩阵的对角向量映为特征值向量。附加单位矩阵块可从六维情形推出五维情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jeffrey Uhlmann"
+        ],
+        "locator": "Section Two, Equation Two dot One on page Two. The opening paragraph on page Five specifies the remaining cases in dimensions five and six.",
+        "path": "README.md",
+        "prior_credit": "Jeffrey Uhlmann states the conjecture. He attributes the computer-assisted proof in dimension four and an example of failure in dimension seven to his earlier joint work with J. Wang.",
+        "revision": "554ed365ee25bff4a62ea4a3566aa137676c92d4",
+        "sha256": "3c10b05313c0184badbf554889ad3951cf193b200268a9ff41cb9ba403e62e6a"
+      },
+      "state": "preparing",
+      "target_digest": "5bbd9e203dd77e4c4c5a0dec8e7cb7b8de809828ba45e784025a6be6527279ee"
+    }
+  }
 }
