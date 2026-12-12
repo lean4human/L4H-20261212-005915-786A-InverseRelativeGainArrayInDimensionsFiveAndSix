@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\in\\{5,6\\}$",
+      "id": "remaining-dimensions",
+      "lean_fragment": "∀ (n : ℕ), (n = 5 ∨ n = 6) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $P\\in\\mathbb{R}^{n\\times n}$ be real symmetric positive definite. Thus $P^{\\mathsf T}=P$ and $x^{\\mathsf T}Px>0$ for every nonzero $x\\in\\mathbb R^n$.",
+      "id": "real-symmetric-positive-definite-input",
+      "lean_fragment": "∀ (P : Matrix (Fin n) (Fin n) ℝ), P.PosDef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such dimension $n$ and every such matrix $P$, is the matrix\n$$S=(P\\circ P^{-1})^{-1}$$\nnonsingular, symmetric positive definite, and doubly stochastic? Here $\\circ$ is the Schur–Hadamard entrywise product.",
+      "id": "two-inverses-and-entrywise-product",
+      "lean_fragment": "let R : Matrix (Fin n) (Fin n) ℝ := fun i j => P i j * (P⁻¹) i j\n      let S := R⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "nonsingular, symmetric positive definite, and doubly stochastic?",
+      "id": "nonsingular-output",
+      "lean_fragment": "S.det ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "nonsingular, symmetric positive definite, and doubly stochastic?",
+      "id": "positive-definite-output",
+      "lean_fragment": "S.PosDef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Doubly stochastic means that every entry of $S$ is nonnegative",
+      "id": "entrywise-nonnegative-output",
+      "lean_fragment": "(∀ i j, 0 ≤ S i j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every row and column of $S$ sums to one.",
+      "id": "unit-row-sums",
+      "lean_fragment": "(∀ i, Finset.univ.sum (fun j => S i j) = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every row and column of $S$ sums to one.",
+      "id": "unit-column-sums",
+      "lean_fragment": "(∀ j, Finset.univ.sum (fun i => S i j) = 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-554ed365ee25bff4a62ea4a3566aa137676c92d4",
+  "reading": {
+    "en": {
+      "contribution": "This target states the remaining cases for every real symmetric positive definite input. It requires the inverse relative gain array to be nonsingular and symmetric positive definite, with nonnegative entries and all row and column sums equal to one.",
+      "credit": "Jeffrey Uhlmann states the conjecture and identifies the remaining cases. The preprint credits earlier joint work by Uhlmann and J. Wang for the computer-assisted proof in dimension four and for a counterexample in dimension seven.",
+      "motivation": "When a real diagonal matrix is conjugated by a real symmetric positive definite matrix, the inverse relative gain array maps the resulting diagonal vector to the eigenvalue vector in the original diagonal order. The conjecture asks whether this map is always doubly stochastic in dimensions five and six.",
+      "statement": "For every such dimension $n$ and every such matrix $P$, is the matrix\n$$S=(P\\circ P^{-1})^{-1}$$\nnonsingular, symmetric positive definite, and doubly stochastic? Here $\\circ$ is the Schur–Hadamard entrywise product. Doubly stochastic means that every entry of $S$ is nonnegative and every row and column of $S$ sums to one.",
+      "title": "Inverse Relative Gain Array Conjecture in Dimensions Five and Six"
+    },
+    "zh": {
+      "contribution": "形式化对五维和六维的每个实对称正定输入陈述剩余猜想，要求所定义的逆相对增益阵非奇异、对称正定、逐项非负，并且每行与每列的元素和均为一。",
+      "credit": "杰弗里·乌尔曼陈述了这一猜想并指出尚待解决的维数。预印本将四维的计算机辅助证明和一个七维反例归于他与 J. Wang 的早期共同工作。",
+      "motivation": "用实对称正定矩阵对实对角矩阵作相似变换后，逆相对增益阵将所得矩阵的对角向量映回按原对角顺序排列的特征值向量。猜想询问这一映射在五维和六维是否总是双随机的。",
+      "statement": "对上述每个维数 $n$ 和每个矩阵 $P$，矩阵\n$$S=(P\\circ P^{-1})^{-1}$$\n是否为非奇异的对称正定双随机矩阵？这里 $\\circ$ 表示 Schur–Hadamard 逐项乘积。双随机是指 $S$ 的每一项均非负，且每一行与每一列的元素之和均为一。",
+      "title": "五维与六维的逆相对增益阵猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-005915-786A-InverseRelativeGainArrayInDimensionsFiveAndSix",
+  "review_scope": {
+    "boundary_cases": "Each of dimensions five and six is included. Uhlmann reports the smaller dimensions as established and gives a reference for failure in dimension seven.",
+    "correspondence": {
+      "conclusion": "The output is required to have a nonzero determinant, be symmetric positive definite, have nonnegative entries, and have every row and column sum equal to one.",
+      "correspondence": "Finite row and column indices express exactly the two dimensions. The two inversions and entrywise product define the fixed output. The five conjuncts enumerate the source requirements, including both parts of the unit-sum condition.",
+      "definitions": "The target inverts the input, multiplies corresponding entries of the input and that inverse, then inverts the resulting matrix.",
+      "hypotheses": "For each of the two specified dimensions the input is any real symmetric positive definite square matrix, captured by the real matrix type and Mathlib positive definiteness.",
+      "reviewer": "site-review-yYvioHBXLM01Iyz4kZvvEd_jzDFmR-rt-3OPM_SghjI",
+      "scope": "The target records the outstanding five- and six-dimensional cases of Uhlmann’s explicitly named conjecture in the fixed preprint. Appending an identity block explains why dimension six subsumes dimension five.",
+      "source_statement": "Section Two on page two states the inverse relative gain array conjecture in Equation Two dot One. The first prose paragraph on page five specifies the cases that remain."
+    },
+    "dependencies": "The mathematical interpretation uses Mathlib matrix definitions, the Schur product theorem, preservation of positive definiteness under inversion, and the unit row and column sums of the inner matrix and its inverse.",
+    "domains": "The dimension variable is natural, the two index sets have that cardinality, scalar entries and quadratic forms are real, and input matrices are square.",
+    "nonvacuity": "The positive definite identity is admissible in each size. Its entrywise product with its inverse is also the identity, which yields an output meeting all five conditions.",
+    "preparer": "site-publication-554ed365ee25bff4a62ea4a3566aa137676c92d4",
+    "reviewer": "site-review-yYvioHBXLM01Iyz4kZvvEd_jzDFmR-rt-3OPM_SghjI",
+    "source_sha256": "3c10b05313c0184badbf554889ad3951cf193b200268a9ff41cb9ba403e62e6a",
+    "target_digest": "5bbd9e203dd77e4c4c5a0dec8e7cb7b8de809828ba45e784025a6be6527279ee"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jeffrey Uhlmann"
+    ],
+    "locator": "Section Two, Equation Two dot One on page Two. The opening paragraph on page Five specifies the remaining cases in dimensions five and six.",
+    "path": "README.md",
+    "prior_credit": "Jeffrey Uhlmann states the conjecture. He attributes the computer-assisted proof in dimension four and an example of failure in dimension seven to his earlier joint work with J. Wang.",
+    "revision": "554ed365ee25bff4a62ea4a3566aa137676c92d4",
+    "sha256": "3c10b05313c0184badbf554889ad3951cf193b200268a9ff41cb9ba403e62e6a"
+  },
+  "source_digest": "3c10b05313c0184badbf554889ad3951cf193b200268a9ff41cb9ba403e62e6a",
+  "sources": {
+    "README.md": {
+      "sha256": "3c10b05313c0184badbf554889ad3951cf193b200268a9ff41cb9ba403e62e6a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), (n = 5 ∨ n = 6) →\n    ∀ (P : Matrix (Fin n) (Fin n) ℝ), P.PosDef →\n      let R : Matrix (Fin n) (Fin n) ℝ := fun i j => P i j * (P⁻¹) i j\n      let S := R⁻¹\n      S.det ≠ 0 ∧\n        S.PosDef ∧\n        (∀ i j, 0 ≤ S i j) ∧\n        (∀ i, Finset.univ.sum (fun j => S i j) = 1) ∧\n        (∀ j, Finset.univ.sum (fun i => S i j) = 1)\n",
+    "state": "preparing",
+    "target_digest": "5bbd9e203dd77e4c4c5a0dec8e7cb7b8de809828ba45e784025a6be6527279ee"
+  },
+  "target_id": "proposition"
+}

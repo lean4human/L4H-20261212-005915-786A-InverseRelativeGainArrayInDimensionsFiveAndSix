@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimensions five and six are explicit. The preprint reports dimensions one through four as established and a failure in dimension seven.",
+      "clause": "remaining-dimensions",
+      "conclusion": "Each admissible dimension carries the full inverse relative gain array claim for every admissible matrix.",
+      "definitions": "The natural number parameter sets the size of the square matrix via the finite type of that cardinality.",
+      "dependencies": "Adjoining a one-dimensional identity block preserves entrywise multiplication and inversion, so the six-dimensional case entails the five-dimensional case.",
+      "hypotheses": "The dimension condition precedes the matrix quantifier and applies to every subsequent part of the proposition.",
+      "nonvacuity": "Both equalities have witnesses, with the identity matrix giving a positive definite input in each size.",
+      "quantifiers": "A single universal dimension binder is restricted by the disjunction of equality to five and equality to six.",
+      "scope_and_credit": "Uhlmann explicitly singles out the remaining cases in the first prose paragraph on page five of Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quadratic-form inequality is strict on all nonzero vectors, and the quadratic form vanishes at the zero vector.",
+      "clause": "real-symmetric-positive-definite-input",
+      "conclusion": "The inverse relative gain array requirements apply for each input that satisfies this matrix predicate.",
+      "definitions": "Over the reals Mathlib positive definiteness includes symmetry and strict positivity of the quadratic form on every nonzero vector.",
+      "dependencies": "The real case of Mathlib matrix positive definiteness identifies conjugate transpose with ordinary transpose.",
+      "hypotheses": "The input must be positive definite, so it is symmetric and admits a matrix inverse.",
+      "nonvacuity": "The identity matrix meets the real symmetry and strict positivity requirements in both dimensions.",
+      "quantifiers": "The universal matrix quantifier ranges over every real square matrix of the prescribed dimension.",
+      "scope_and_credit": "The input hypotheses are stated immediately before the displayed equation on page two of Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an identity input the entrywise product and its inverse are identity matrices of the specified size.",
+      "clause": "two-inverses-and-entrywise-product",
+      "conclusion": "The inverse of the entrywise product is the specific matrix evaluated in every conjunct of the target.",
+      "definitions": "The inner inverse is the inverse of the input matrix. The outer inverse is taken after multiplying corresponding entries of the input and its inverse.",
+      "dependencies": "Ordinary real matrix inversion and pointwise real multiplication implement the two distinct operations in the display.",
+      "hypotheses": "The real symmetric positive definite input has a symmetric positive definite inverse, so the entrywise product is positive definite by the Schur product theorem.",
+      "nonvacuity": "Positive definiteness makes both matrices to be inverted nonsingular in all cases covered by the hypotheses.",
+      "quantifiers": "The same two local matrix definitions are used for each admissible dimension and input matrix.",
+      "scope_and_credit": "This is the definition in Equation Two dot One. The introductory discussion of the general relative gain array uses a transpose, which is redundant for a symmetric input.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The required determinant is that of the output and its nonvanishing is required in both dimensions.",
+      "clause": "nonsingular-output",
+      "conclusion": "The first conjunct asserts that the determinant of the output matrix is nonzero.",
+      "definitions": "A real square matrix is nonsingular exactly when its determinant differs from zero.",
+      "dependencies": "The Schur product theorem gives an invertible inner matrix, whose inverse is therefore invertible.",
+      "hypotheses": "The entrywise product of the input with its inverse is a real symmetric positive definite matrix.",
+      "nonvacuity": "The output at an identity input has determinant one in each of the two dimensions.",
+      "quantifiers": "The determinant condition concerns the specified inverse for each admissible dimension and each positive definite input.",
+      "scope_and_credit": "The display on page two expressly includes nonsingularity among the output conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strict quadratic-form positivity is required for nonzero vectors in the output space of either size.",
+      "clause": "positive-definite-output",
+      "conclusion": "The second conjunct requires the inverse of that product to be symmetric positive definite.",
+      "definitions": "Positive definiteness of the output requires real symmetry and a strictly positive quadratic form on all nonzero vectors.",
+      "dependencies": "Inversion of a real symmetric positive definite matrix preserves positive definiteness.",
+      "hypotheses": "The entrywise product of two real symmetric positive definite matrices is positive definite.",
+      "nonvacuity": "The output at an identity input is symmetric and its quadratic form is the squared Euclidean norm.",
+      "quantifiers": "Every admissible input has its own specified output, with positive definiteness required for that output.",
+      "scope_and_credit": "The positive-definite requirement in Uhlmann’s display is retained as an explicit conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero entries are allowed, including the off-diagonal zeros of the identity matrix.",
+      "clause": "entrywise-nonnegative-output",
+      "conclusion": "The third conjunct requires each diagonal and off-diagonal entry to be greater than or equal to zero.",
+      "definitions": "Entrywise nonnegativity is the ordinary weak inequality in the real numbers at every entry.",
+      "dependencies": "The preprint reduces the remaining proof to this entrywise condition once the other properties are established.",
+      "hypotheses": "The assertion assumes the size restriction and real symmetric positive definiteness of the input.",
+      "nonvacuity": "At an identity input the entries are zero or one, so both sizes give a concrete admissible instance.",
+      "quantifiers": "The row and column indices are independently universal over all entries of the specified output.",
+      "scope_and_credit": "Nonnegativity appears directly in Equation Two dot One and is part of the definition of doubly stochastic in Section Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum includes the diagonal entry and every off-diagonal entry in the selected row.",
+      "clause": "unit-row-sums",
+      "conclusion": "The fourth conjunct requires that the sum in every row of the output be exactly one.",
+      "definitions": "The finite sum of entries with a fixed first index is the row sum of the output matrix.",
+      "dependencies": "The inner matrix fixes the column vector of ones, hence its inverse also fixes that vector.",
+      "hypotheses": "Symmetry of the inverse input and the product of the input with its inverse give unit row sums for the entrywise product.",
+      "nonvacuity": "Every row of the identity output has a single one and all other entries zero.",
+      "quantifiers": "For every row index, the sum ranges over all column indices of the same output matrix.",
+      "scope_and_credit": "The unit-row requirement is explicit in the source discussion of relative gain arrays and in its definition of a doubly stochastic matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum includes the diagonal entry and every off-diagonal entry in the selected column.",
+      "clause": "unit-column-sums",
+      "conclusion": "The fifth conjunct requires that the sum in every column of the output be exactly one.",
+      "definitions": "The finite sum of entries with a fixed second index is the column sum of the output matrix.",
+      "dependencies": "The row-sum identity of the symmetric output implies its column-sum identity.",
+      "hypotheses": "The inverse input is symmetric and the entrywise product and its inverse are both symmetric.",
+      "nonvacuity": "Every column of the identity output has a single one and all other entries zero.",
+      "quantifiers": "For every column index, the sum ranges over all row indices of the same output matrix.",
+      "scope_and_credit": "The unit-column requirement is explicit in the source discussion of relative gain arrays and in its definition of a doubly stochastic matrix.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c9471a9215ae63d364ae5cc8472ce2e332b488d5cf2c59c4277825427cf0e7a",
+  "repository": "lean4human/L4H-20261212-005915-786A-InverseRelativeGainArrayInDimensionsFiveAndSix",
+  "reviewer_operation": "site-review-yYvioHBXLM01Iyz4kZvvEd_jzDFmR-rt-3OPM_SghjI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The named conjecture on page two and the remaining-case paragraph on page five jointly specify the full frozen question. The target quantifies over both remaining sizes and every real symmetric positive definite matrix in each size. It preserves the entrywise product and both inversions from Equation Two dot One, and explicitly states nonsingularity, positive definiteness, entrywise nonnegativity and unit sums in both directions. The publication records Uhlmann as proposer and dates the open assessment to the fixed preprint. Section Four’s unrestricted spectral majorization question has its own source location and a counterexample in size seven.",
+  "source_digest": "3c10b05313c0184badbf554889ad3951cf193b200268a9ff41cb9ba403e62e6a",
+  "target_id": "proposition"
+}
